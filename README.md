@@ -10,7 +10,7 @@ auf dem Desktop). Die Rezepte werden im Browser dieses PCs gespeichert.
 
 ## Am Handy – offline nutzen
 https://makeantsgreatagain.github.io/Mein-Back-Rezeptbuch/
-Der letzte Schritt fürs iPhone: die Adresse in Safari öffnen, kurz testen (Rezept anlegen), dann Teilen-Symbol → „Zum Startbildschirm hinzufügen" – das Cupcake-Icon kommt aufs Home-Display, und nach dem ersten Laden läuft alles auch ohne Netz.
+Die Adresse in Safari öffnen, dann Teilen-Symbol → „Zum Startbildschirm hinzufügen" – das Cupcake-Icon kommt aufs Home-Display, und nach dem ersten Laden läuft alles auch ohne Netz.
 
 ## Rezepte zwischen Geräten umziehen
 - Auf dem alten Gerät: **„Sichern (Export)"** → eine `.json`-Datei
