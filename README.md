@@ -53,21 +53,6 @@ auch offline.
  Über **„Drucken"** auf einer Karte lässt sich auch nur ein einzelnes Rezept
  drucken/speichern.
 
-## Neu seit Schritt 7
-- **Sortierung:** Über der Liste wählbar – eigene Reihenfolge, Titel A–Z,
-  Titel Z–A oder „Neueste zuerst".
-- **Mengen-Vorschläge je Einheit:** Beim Eingeben der Menge schlagen die
-  üblichen Werte zur gewählten Einheit vor (g: 10–1000, TL/EL: ½–5, Prise:
-  1–3 …).
-- **Schlagwort-Filter:** Oberhalb der Liste erscheinen Knöpfe mit allen
-  vergebenen Schlagworten; ein Knopf filtert die Liste, „Alle" nimmt den
-  Filter wieder weg.
-- **Schlagworte** (Kommagetrennt), die auch in der Suche mitzählen.
-- Neues Aussehen in Grau/Rot (weniger Brauntöne); die Knöpfe
-  „Sichern (Export)" / „Laden (Import)" sind etwas dunkler gehalten.
-- Der Mengenumrechner (½ / 1 / 2 / 3) wurde auf Wunsch wieder entfernt.
-- Die Foto-Funktion wurde auf Wunsch wieder entfernt.
-
 ## Gut zu wissen
 - Alle Daten liegen lokal im Browser (`localStorage`); es wird nichts
   an einen Server gesendet.
