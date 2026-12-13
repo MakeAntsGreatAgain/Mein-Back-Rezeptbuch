@@ -133,6 +133,12 @@ Rezeptliste, lokale Speicherung. Handy- und PC-tauglich.
   rezeptbuch.ico mit 16/32/48), im Stil der UI; SW-Cache v9.
 - M11: App als `rezeptbuch.zip` (App-Dateien + icons) in den
   deploy-Ordner (`Qwen4 Himmel 2.0\deploy`) gelegt.
+- M15: Erste offizielle Version auf GitHub: lokale Commits per Rebase über
+  die zwei Remote-README-Änderungen hinweg integrated und gepusht; Tag
+  `v1.0.0` angelegt und gepusht (kein gh-CLI, formaler Release-Seite ggf.
+  unter github.com … /releases/new?tag=v1.0.0 anlegen). Konvention für
+  künftige Versionen: changes committen, Tag setzen (`vMAJOR.MINOR.PATCH`),
+  `git push origin main --tags`.
 - M14: UX-Nachbesserungen nach Rückmeldung: (a) nach Eingabe einer eigenen
   Zutat übernimmt das Dropdown sie (`setIng`), merkt sie sofort (erscheint
   auch gleich in den Schnell-Vorgaben), Freitextfeld schließt sich;
