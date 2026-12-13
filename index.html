@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#8a5a2b">
+<title>Mein Back-Rezeptbuch</title>
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="logo" aria-hidden="true">🍰</span>
+  <h1>Mein Back-Rezeptbuch</h1>
+</header>
+
+<main>
+  <section class="card" id="formCard">
+    <h2>Neues Rezept</h2>
+
+    <div id="editBox" hidden>
+      <span id="editInfo"></span>
+      <button id="btnCancelEdit" type="button">Abbrechen</button>
+    </div>
+
+    <label for="titel">Rezept-Titel</label>
+    <input id="titel" type="text" placeholder="z. B. Omas Apfelkuchen" autocomplete="off">
+
+    <label for="preset">Schnell-Vorgabe (füllt eine Zutatenzeile)</label>
+    <select id="preset"><option value="">– bitte wählen –</option></select>
+
+    <label>Zutaten</label>
+    <div id="rows"></div>
+    <button id="btnAddRow" class="ghost" type="button">+ Zutat hinzufügen</button>
+
+    <label for="schritte">Zubereitung (eine Schritt pro Zeile)</label>
+    <textarea id="schritte" rows="5" placeholder="1. Mehl und Zucker messen&#10;2. Butter unterrühren …"></textarea>
+
+    <label for="tags">Schlagworte (Kommagetrennt)</label>
+    <input id="tags" type="text" placeholder="z. B. Kuchen, Hefeteig, Sommer" autocomplete="off">
+
+    <button id="btnSave" class="primary" type="button">Rezept speichern</button>
+  </section>
+
+  <section id="liste">
+    <h2>Gespeicherte Rezepte <span id="anzahl"></span></h2>
+    <label for="suche">Suchen (Titel, Zutat oder Schlagwort)</label>
+    <input id="suche" type="search" placeholder="z. B. Zimt oder Mehl" autocomplete="off">
+    <label for="sortSel">Sortierung</label>
+    <select id="sortSel">
+      <option value="orig">Eigene Reihenfolge</option>
+      <option value="az">Titel A–Z</option>
+      <option value="za">Titel Z–A</option>
+      <option value="neu">Neueste zuerst</option>
+    </select>
+    <div id="tagFilter" class="tagfilter" aria-label="Nach Schlagwort filtern"></div>
+    <div class="daten-row">
+      <button id="btnExport" class="ghost" type="button">Sichern (Export)</button>
+      <button id="btnImport" class="ghost" type="button">Laden (Import)</button>
+      <input id="datei" type="file" accept=".json,application/json" hidden>
+    </div>
+    <button id="btnPrint" class="primary" type="button">Alle Rezepte speichern (PDF)</button>
+    <p id="status" class="status" role="status" aria-live="polite" hidden></p>
+    <div id="karten"></div>
+  </section>
+</main>
+
+<!-- Druckansicht: wird beim Drucken gefüllt und ist sonst unsichtbar -->
+<div id="printRoot"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

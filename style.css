@@ -1,0 +1,200 @@
+/* Schlichtes Back-Design in Grau/Rot: helle Flächen, rote Akzente, runde Karten */
+* { box-sizing: border-box; }
+/* hidden-Attribut darf nie von Display-Regeln überstimmt werden */
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", Arial, sans-serif;
+  background: #efeeeb;
+  color: #2f2f2f;
+}
+header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #3e3e40;
+  color: #f5f5f5;
+  padding: 12px 16px;
+}
+header .logo { font-size: 1.5rem; }
+header h1 { font-size: 1.15rem; margin: 0; font-weight: 600; }
+
+main { max-width: 720px; margin: 0 auto; padding: 16px; }
+
+.card {
+  background: #fbfbfa;
+  border: 1px solid #d9d9d6;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+h2 { font-size: 1rem; margin: 0 0 10px; color: #4a4a4a; }
+
+label { display: block; font-size: .85rem; margin: 12px 0 4px; color: #4a4a4a; }
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #c9c9c6;
+  border-radius: 8px;
+  font-size: 1rem;
+  background: #fff;
+  color: #2f2f2f;
+}
+textarea { resize: vertical; }
+
+/* Zutatenzeile: Menge | Einheit | Zutat | Löschen */
+.ing-row {
+  display: grid;
+  grid-template-columns: 84px 84px 1fr 36px;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+@media (max-width: 480px) {
+  .ing-row { grid-template-columns: 64px 64px 1fr 32px; }
+  .ing-row input, .ing-row select { padding: 8px 6px; }
+  .zcell .zedit { min-height: 40px; }   /* genug Tap-Fläche fürs Handy */
+}
+
+button {
+  font: inherit;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button.primary {
+  background: #9e2f2f;   /* dunkles Rot für ausreichenden Kontrast der weißen Schrift */
+  color: #fff;
+  padding: 12px 18px;
+  margin-top: 14px;
+  width: 100%;
+}
+button.primary:active { background: #822626; }
+button.ghost {
+  background: #e7e6e3;
+  color: #3f3f3f;
+  padding: 10px 14px;
+  width: 100%;
+}
+button.rowdel {
+  background: #e7e6e3;
+  color: #8a2a2a;
+  font-weight: 700;
+}
+
+/* Rezeptkarten in der Liste */
+.rezept {
+  background: #fbfbfa;
+  border: 1px solid #d9d9d6;
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+}
+.rezept h3 { margin: 0 0 6px; font-size: 1rem; color: #2f2f2f; }
+.rezept .zut { font-size: .9rem; color: #4a4a4a; margin: 0 0 6px; }
+.rezept ol { margin: 0; padding-left: 20px; font-size: .9rem; }
+.leer { color: #666; font-size: .9rem; }
+
+/* Änderungshinweis im Formular */
+#editBox {
+  display: flex; gap: 10px; align-items: center; justify-content: space-between;
+  background: #e9e8e5; border-radius: 8px; padding: 8px 10px;
+  margin-bottom: 6px; font-size: .9rem; color: #3f3f3f;
+}
+#editBox[hidden] { display: none; }
+#editBox button { background: #fbfbfa; color: #3f3f3f; padding: 6px 10px; }
+
+/* Backup-Reihe: Export und Import nebeneinander, bewusst etwas dunkler */
+.daten-row { display: flex; gap: 8px; margin-top: 8px; }
+.daten-row button {
+  flex: 1;
+  background: #cfcfcb;
+  color: #2f2f2f;
+}
+.daten-row button:hover { background: #bfbfba; }
+
+/* Schlagwort-Filter: Knopf-Reihe über der Liste */
+.tagfilter { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.tagfilter button {
+  background: #e7e6e3; color: #3f3f3f; border-radius: 999px;
+  padding: 5px 12px; font-size: .8rem;
+}
+.tagfilter button.aktiv { background: #9e2f2f; color: #fff; }
+
+/* Schlagworte als Chips auf der Karte */
+.chips { margin: 0 0 6px; }
+.chips span {
+  display: inline-block; background: #e7e6e3; color: #3f3f3f;
+  border-radius: 999px; padding: 2px 9px; font-size: .75rem; margin: 0 4px 4px 0;
+}
+
+/* Dezente Status-Meldung (ersetzt Pop-ups für Erfolg/Meldungen) */
+.status { margin: 8px 0 0; font-size: .85rem; }
+.status.ok { color: #2e5d2a; }
+.status.fehler { color: #a03a2e; }
+
+/* Tastaturbedienung: sichtbarer Fokus-Rahmen */
+input:focus-visible, select:focus-visible, textarea:focus-visible,
+button:focus-visible {
+  outline: 3px solid #9e2f2f;
+  outline-offset: 2px;
+}
+
+/* Hover-Zustände für Zeigergeräte */
+button.ghost:hover { background: #d9d8d4; }
+button.primary:hover { background: #8a2a2a; }
+button.rowdel:hover { background: #d9d8d4; }
+
+/* Aktionsleiste auf Rezeptkarten: Drucken | Ändern | Löschen */
+.aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.aktionen button { flex: 1; width: auto; padding: 6px 12px; font-size: .85rem; }
+.aktionen button[data-armed] { background: #b23b2e; color: #fff; }
+
+/* Freitext für eigene Zutaten (✎-Knopf blendet das Feld ein) */
+.zcell { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.zcell select { flex: 1; min-width: 110px; }
+.zcell .zedit { background: #e7e6e3; color: #8a2a2a; padding: 0 10px; }
+.zcell .zcustom { flex-basis: 100%; margin-top: 6px; }
+
+/* Auf schmalen Handys schrumpft das Dropdown, damit der ✎-Knopf
+   in derselben Zeile bleibt (Regel muss hinter .zcell stehen!) */
+@media (max-width: 480px) {
+  .zcell select { min-width: 0; }
+}
+
+/* Sehr schmale Geräte (z. B. iPhone SE): Spalten schrumpfen lassen,
+   damit die Zutatenzeile nie über den Rand läuft */
+@media (max-width: 360px) {
+  .ing-row { grid-template-columns: 56px 56px 1fr 28px; }
+  .zcell .zedit { padding: 0 6px; }
+}
+
+/* Druckansicht: nur die Recipe-Sammlung, schwarz auf weiß, dezente Akzente */
+#printRoot { display: none; }
+@media print {
+  header, main { display: none !important; }
+  #printRoot { display: block; color: #2b2b2b; font-family: Georgia, "Times New Roman", serif; }
+  /* Kopf mit Akzentlinie */
+  #printRoot .kopf {
+    border-bottom: 3px solid #9e2f2f; padding-bottom: 8px; margin-bottom: 16px;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  #printRoot h1 { font-size: 1.7rem; margin: 0; color: #333; letter-spacing: .02em; }
+  #printRoot .pd { margin: 2px 0 0; font-size: .8rem; color: #666; }
+  /* jedes Rezept als gerahmte Karte mit helligem Grund und Akzentkante */
+  #printRoot .rezept-p {
+    break-inside: avoid; margin: 0 0 14px; padding: 12px 14px;
+    border: 1px solid #d5d5d2; border-left: 5px solid #9e2f2f; border-radius: 8px;
+    background: #fdfdfd;
+    print-color-adjust: exact; -webkit-print-color-adjust: exact;
+  }
+  #printRoot h2 { font-size: 1.2rem; margin: 0 0 2px; color: #9e2f2f; }
+  #printRoot h3 {
+    font-size: .78rem; margin: 8px 0 3px; color: #4a4a4a;
+    text-transform: uppercase; letter-spacing: .08em;
+  }
+  #printRoot ul, #printRoot ol { margin: 0 0 4px 18px; padding: 0; }
+  #printRoot li { margin-bottom: 3px; }
+  #printRoot .tag-p { margin: 0 0 6px; font-size: .8rem; color: #4a4a4a; }
+}
