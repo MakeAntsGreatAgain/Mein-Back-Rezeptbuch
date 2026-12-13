@@ -205,9 +205,11 @@ Rezeptliste, lokale Speicherung. Handy- und PC-tauglich.
   Validierung abgesichert.
 
 ## Nächste Schritte
-- Meilensteine M1–M12 abgeschlossen. Ideas auf Wunsch: Backup per „Teilen"-Funktion
+- Meilensteine M1–M15 abgeschlossen; v1.0.0 als Tag auf GitHub. Ideas auf Wunsch:
+  formale Release-Seite für v1.0.0 (Web UI), Backup per „Teilen"-Funktion
   (Web Share) auf dem Handy, Backup-Datei per Dateisystem-API direkt speichern
-  (nur Chrome/Edge). PDF ist bewusst kein Archiv-Format (siehe unten/README).
+  (nur Chrome/Edge), Test auf echten Geräten. PDF ist bewusst kein Archiv-Format
+  (siehe unten/README).
 
 ## Offene Probleme
 - Quantity ist ein Zahlenfeld mit Vorschlagsliste (datalist), keine reine Dropdown-Liste –
