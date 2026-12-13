@@ -133,6 +133,15 @@ Rezeptliste, lokale Speicherung. Handy- und PC-tauglich.
   rezeptbuch.ico mit 16/32/48), im Stil der UI; SW-Cache v9.
 - M11: App als `rezeptbuch.zip` (App-Dateien + icons) in den
   deploy-Ordner (`Qwen4 Himmel 2.0\deploy`) gelegt.
+- M14: UX-Nachbesserungen nach Rückmeldung: (a) nach Eingabe einer eigenen
+  Zutat übernimmt das Dropdown sie (`setIng`), merkt sie sofort (erscheint
+  auch gleich in den Schnell-Vorgaben), Freitextfeld schließt sich;
+  (b) Label des Zubereitungs-Felds nur „Zubereitung:"; (c) Schnell-Vorgaben
+  enthalten eigene Zutaten („… (eigene Zutat)"); (d) Druckansicht verschärft:
+  @page-Ränder, rote Marker, zweispaltige Zutatenliste, fette Mengen-Spans,
+  Unterstriche unter den Abschnitts-Titeln; (e) theme-color an Grau/Rot
+  angeglichen. SW-Cache v12. Getestet auf 8158 (eigene Zutat, Speichern,
+  Ändern, Reload) plus Smoke-Test grün; Code-Review ohne Befunde.
 - M13: Werkzeugkasten angelegt: `tools/smoke-test.ps1` (Regressionstest:
   lokaler Server + Datei-/Marker-/Manifest-/Icon-Checks) und
   `tools/release-check.ps1` (lokal vs. GitHub byte-genau, Zeilenenden

@@ -3,7 +3,7 @@
    GET-Anfragen werden bearbeitet; alles andere läuft unverändert.
    Bei Änderungen an den App-Dateien die CACHE-Version hochzählen
    (z. B. "rezeptbuch-v2"), damit alte Kopien verworfen werden. */
-var CACHE = "rezeptbuch-v11";
+var CACHE = "rezeptbuch-v12";
 var APP_SHELL = [
   "./",
   "./index.html",

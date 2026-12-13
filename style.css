@@ -171,6 +171,7 @@ button.rowdel:hover { background: #d9d8d4; }
 }
 
 /* Druckansicht: nur die Recipe-Sammlung, schwarz auf weiß, dezente Akzente */
+@page { margin: 16mm 15mm; }
 #printRoot { display: none; }
 @media print {
   header, main { display: none !important; }
@@ -197,4 +198,10 @@ button.rowdel:hover { background: #d9d8d4; }
   #printRoot ul, #printRoot ol { margin: 0 0 4px 18px; padding: 0; }
   #printRoot li { margin-bottom: 3px; }
   #printRoot .tag-p { margin: 0 0 6px; font-size: .8rem; color: #4a4a4a; }
+  /* Feinschliff: farbige Aufzaehlungen, zweispaltige Zutaten, Unterstriche */
+  #printRoot ul { columns: 2; column-gap: 26px; }
+  #printRoot li { break-inside: avoid; }
+  #printRoot ul li::marker, #printRoot ol li::marker { color: #9e2f2f; font-weight: 700; }
+  #printRoot h3 { border-bottom: 1px solid #e5e4e1; padding-bottom: 2px; }
+  #printRoot .q { font-weight: 700; color: #3a3a3a; }
 }

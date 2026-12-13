@@ -28,6 +28,7 @@ function customList() {
 }
 function saveCustom(arr) {
   try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(arr)); } catch (err) {}
+  fillPresets();   /* Schnell-Vorgaben-Dropdown sofort mit aktualisieren */
 }
 function ingNames() { return INGREDIENTS.concat(customList()); }
 function makeIngSelect(value) {
@@ -41,6 +42,19 @@ function makeIngSelect(value) {
   });
   s.value = (value && names.indexOf(value) >= 0) ? value : "Mehl";
   return s;
+}
+
+/* Zutat im Dropdown sicherstellen und waehlen (fuer eigene Zutaten) */
+function setIng(s, name) {
+  var found = false;
+  for (var i = 0; i < s.options.length; i++)
+    if (s.options[i].value === name) { found = true; break; }
+  if (!found) {
+    var op = document.createElement("option");
+    op.value = name; op.textContent = name;
+    s.appendChild(op);
+  }
+  s.value = name;
 }
 
 var rowsBox = document.getElementById("rows");
@@ -130,6 +144,19 @@ function addRow(menge, einheit, zutat) {
     zi.hidden = !zi.hidden;
     if (!zi.hidden) zi.focus();
   });
+  /* Nach Eingabe uebernimmt das Dropdown die eigene Zutat (statt "Mehl"
+     drueber zu lassen); Enter bestaetigt, Feld schliesst sich wieder */
+  zi.addEventListener("change", function () {
+    var name = zi.value.trim();
+    if (!name) return;
+    setIng(z, name);
+    var cus = customList();
+    if (cus.indexOf(name) < 0) { cus.push(name); saveCustom(cus); }
+    zi.hidden = true;
+  });
+  zi.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { ev.preventDefault(); zi.blur(); }
+  });
   var zc = document.createElement("div"); zc.className = "zcell";
   zc.appendChild(z); zc.appendChild(zb); zc.appendChild(zi);
 
@@ -143,18 +170,35 @@ function addRow(menge, einheit, zutat) {
   return row;
 }
 
-/* Vorgaben-Dropdown befüllen: Eintrag "100 g Mehl" füllt eine neue Zeile */
-PRESETS.forEach(function (p, i) {
-  var op = document.createElement("option");
-  op.value = String(i);
-  op.textContent = p[0] + " " + p[1] + " " + p[2];
-  presetSel.appendChild(op);
-});
+/* Vorgaben-Dropdown befüllen: Eintrag "100 g Mehl" füllt eine neue Zeile;
+   eigene Zutaten haengen ebenfalls dran und waehlen in der Zeile die Zutat */
+function fillPresets() {
+  while (presetSel.options.length > 1) presetSel.remove(1);  /* Platzhalter bleibt */
+  PRESETS.forEach(function (p, i) {
+    var op = document.createElement("option");
+    op.value = String(i);
+    op.textContent = p[0] + " " + p[1] + " " + p[2];
+    presetSel.appendChild(op);
+  });
+  customList().forEach(function (n) {
+    var op = document.createElement("option");
+    op.value = "c:" + n;
+    op.textContent = n + " (eigene Zutat)";
+    presetSel.appendChild(op);
+  });
+}
+fillPresets();
 presetSel.addEventListener("change", function () {
-  var i = parseInt(presetSel.value, 10);
-  if (isNaN(i)) return;
-  var p = PRESETS[i];
-  addRow(p[0], p[1], p[2]);
+  var v = presetSel.value;
+  if (v.indexOf("c:") === 0) {
+    addRow(null, null, v.slice(2));
+  } else {
+    var i = parseInt(v, 10);
+    if (!isNaN(i)) {
+      var p = PRESETS[i];
+      addRow(p[0], p[1], p[2]);
+    }
+  }
   presetSel.value = "";
 });
 
@@ -380,10 +424,8 @@ function startEdit(r) {
   rowsBox.innerHTML = "";
   r.zutaten.forEach(function (a) {
     var row = addRow(a.m, a.e, a.z);
-    if (INGREDIENTS.indexOf(a.z) < 0) {   /* eigene Zutat: Freitextfeld zeigen */
-      var zi = row.querySelector(".zcustom");
-      zi.hidden = false;
-      zi.value = a.z;
+    if (INGREDIENTS.indexOf(a.z) < 0) {   /* eigene Zutat: Dropdown kann sie waehlen */
+      setIng(row.querySelectorAll("select")[1], a.z);
     }
   });
   if (!r.zutaten.length) addRow();
@@ -450,7 +492,11 @@ function buildPrint(list) {
       var ul = document.createElement("ul");
       r.zutaten.forEach(function (a) {
         var li = document.createElement("li");
-        li.textContent = (a.m ? a.m + " " : "") + a.e + " " + a.z;
+        var q = document.createElement("span");
+        q.className = "q";   /* Menge+Einheit fetter, Name normal (Druckansicht) */
+        q.textContent = (a.m ? a.m + " " : "") + a.e;
+        li.appendChild(q);
+        li.appendChild(document.createTextNode(" " + a.z));
         ul.appendChild(li);
       });
       c.appendChild(ul);
