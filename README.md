@@ -9,37 +9,8 @@ als PDF drucken. Läuft ohne Internet, die Daten bleiben auf dem Gerät.
 auf dem Desktop). Die Rezepte werden im Browser dieses PCs gespeichert.
 
 ## Am Handy – offline nutzen
-
-**Variante A (empfohlen, mit App-Icon):**
-1. Den Ordner auf einen Webspace mit **HTTPS** legen (z. B. GitHub Pages
-   oder ein beliebiger Hosting-Anbieter).
-2. Die Adresse am Handy im Browser öffnen.
-3. Im Browser-Menü **„Zum Startbildschirm hinzufügen"** bzw.
-   **„App installieren"** wählen – das Cupcake-Icon landet auf dem Startbildschirm.
-4. Ab dem ersten Besuch funktioniert das Buch **auch ohne Internet**;
-   das Icon öffnet es wie eine richtige App.
-
-*Wichtig:* Ohne HTTPS (reine `http://`-Adresse) gibt es kein Installieren
-und keinen Offline-Cache – die App lädt dann nur, solange das Netz bzw.
-der PC-Server läuft.
-
-**Variante B (iPhone, ohne eigenes Hosting):**
-Auf dem iPhone lässt sich `index.html` nicht einfach aus der Dateien-App
-öffnen: Safari führt dort kein JavaScript aus, die Seite bliebe leer.
-Am einfachsten ist ein kurzer Test-Server auf dem PC (gleiches WLAN):
-1. Im Rezeptbuch-Ordner ein PowerShell-Fenster öffnen und starten:
-   `python -m http.server 8000`  (oder einen beliebigen Static-Server,
-   z. B. den „Live Server"-Knopf im VS-Code-Editor)
-2. Die PC-Adresse im WLAN heraussuchen, z. B. `192.168.1.23`.
-3. Auf dem iPhone im Browser `http://192.168.1.23:8000/` eingeben –
-   die App läuft dann in Safari.
-Einschränkung: Bei `http://` gibt es kein Startbildschirm-Icon und keinen
-Offline-Cache; die Rezepte liegen im Browser des Handys (für den Wechsel
-Export/Import, siehe unten).
-
-**Variante C (Android, ohne Server):** Den Ordner aufs Handy kopieren
-(USB oder Cloud) und `index.html` im Browser öffnen – funktioniert,
-auch offline.
+https://makeantsgreatagain.github.io/Mein-Back-Rezeptbuch/
+Der letzte Schritt fürs iPhone: die Adresse in Safari öffnen, kurz testen (Rezept anlegen), dann Teilen-Symbol → „Zum Startbildschirm hinzufügen" – das Cupcake-Icon kommt aufs Home-Display, und nach dem ersten Laden läuft alles auch ohne Netz.
 
 ## Rezepte zwischen Geräten umziehen
 - Auf dem alten Gerät: **„Sichern (Export)"** → eine `.json`-Datei
